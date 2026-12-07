@@ -1,0 +1,21 @@
+name: probe-control
+on: workflow_dispatch
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: c
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "== public repo outside org (octocat/Hello-World) =="
+          curl -s -o /dev/null -w "status=%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/octocat/Hello-World"
+          echo "== private repo same org (hx-vis) =="
+          curl -s -o /dev/null -w "status=%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/hx-bounty-lab/hx-vis"
+          echo "== installation coverage =="
+          curl -s -H "Authorization: token $T" "https://api.github.com/installation/repositories?per_page=100" | grep -E '"total_count"|"repository_selection"|"full_name"'
+          echo "== /user (token identity) =="
+          curl -s -w "\nstatus=%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/user" | head -c 400
+          echo "== /user response headers =="
+          curl -s -D - -o /dev/null -H "Authorization: token $T" "https://api.github.com/user" | grep -iE "^(x-oauth-scopes|x-accepted-oauth-scopes|github-authentication-token|server|status|HTTP)"
