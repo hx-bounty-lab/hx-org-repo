@@ -1,0 +1,25 @@
+name: registry-auth-probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: matrix
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "actor=${GITHUB_ACTOR} token_len=${#T}"
+          for pkg in "@hx-bounty-lab/hxpkg" "@hx-bounty-lab/hxpkg-hidden" "@hx-bounty-lab/nope-xyz" "@github/prettier-config" "@hx-bounty-lab/hxpkg-pub2"; do
+            for scheme in Bearer token; do
+              code=$(curl -sS -D /tmp/h -o /tmp/b -w '%{http_code}' -H "Authorization: $scheme $T" "https://npm.pkg.github.com/$pkg")
+              echo "BOT $scheme $pkg -> $code $(wc -c </tmp/b)B $(head -c 110 /tmp/b | tr '\n' ' ')"
+            done
+          done
+          echo "noheader:"
+          for pkg in "@hx-bounty-lab/hxpkg-hidden" "@hx-bounty-lab/nope-xyz" "@github/prettier-config"; do
+            code=$(curl -sS -o /tmp/b -w '%{http_code}' "https://npm.pkg.github.com/$pkg")
+            echo "NONE $pkg -> $code $(wc -c </tmp/b)B $(head -c 110 /tmp/b | tr '\n' ' ')"
+          done
