@@ -1,0 +1,63 @@
+name: probe-matrix
+on: workflow_dispatch
+jobs:
+  none:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: p
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+          J: none
+        run: |
+          echo "job=$J repo=$GITHUB_REPOSITORY"
+          echo -n "own: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/$GITHUB_REPOSITORY"
+          echo -n "hx-vis: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/hx-bounty-lab/hx-vis"
+          echo -n "hx-vis_readme: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/hx-bounty-lab/hx-vis/readme"
+          echo "installation_repos:"; curl -s -H "Authorization: token $T" "https://api.github.com/installation/repositories?per_page=100" | head -c 700; echo
+          echo "members:"; curl -s -H "Authorization: token $T" "https://api.github.com/orgs/hx-bounty-lab/members" | head -c 400; echo
+  default:
+    runs-on: ubuntu-latest
+    steps:
+      - name: p
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+          J: default
+        run: |
+          echo "job=$J repo=$GITHUB_REPOSITORY"
+          echo -n "own: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/$GITHUB_REPOSITORY"
+          echo -n "hx-vis: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/hx-bounty-lab/hx-vis"
+          echo -n "hx-vis_readme: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/hx-bounty-lab/hx-vis/readme"
+          echo "installation_repos:"; curl -s -H "Authorization: token $T" "https://api.github.com/installation/repositories?per_page=100" | head -c 700; echo
+          echo "members:"; curl -s -H "Authorization: token $T" "https://api.github.com/orgs/hx-bounty-lab/members" | head -c 400; echo
+  readall:
+    runs-on: ubuntu-latest
+    permissions: read-all
+    steps:
+      - name: p
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+          J: readall
+        run: |
+          echo "job=$J repo=$GITHUB_REPOSITORY"
+          echo -n "own: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/$GITHUB_REPOSITORY"
+          echo -n "hx-vis: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/hx-bounty-lab/hx-vis"
+          echo -n "hx-vis_readme: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/hx-bounty-lab/hx-vis/readme"
+          echo "installation_repos:"; curl -s -H "Authorization: token $T" "https://api.github.com/installation/repositories?per_page=100" | head -c 700; echo
+          echo "members:"; curl -s -H "Authorization: token $T" "https://api.github.com/orgs/hx-bounty-lab/members" | head -c 400; echo
+  contents:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: p
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+          J: contents
+        run: |
+          echo "job=$J repo=$GITHUB_REPOSITORY"
+          echo -n "own: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/$GITHUB_REPOSITORY"
+          echo -n "hx-vis: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" "https://api.github.com/repos/hx-bounty-lab/hx-vis"
+          echo -n "hx-vis_readme: "; curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: token $T" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/hx-bounty-lab/hx-vis/readme"
+          echo "installation_repos:"; curl -s -H "Authorization: token $T" "https://api.github.com/installation/repositories?per_page=100" | head -c 700; echo
+          echo "members:"; curl -s -H "Authorization: token $T" "https://api.github.com/orgs/hx-bounty-lab/members" | head -c 400; echo
